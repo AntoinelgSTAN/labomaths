@@ -435,3 +435,5 @@ a.lm-pellicule:hover .lm-pellicule-svg{transform:rotate(0)}
 @media (prefers-reduced-motion:reduce){.lm-pellicule-svg,a.lm-pellicule,a.lm-affiche-ruche{transition:none}}
 
 .lm-concours-carte[style*="--lm-or"] .lm-concours-quand{color:var(--lm-marine)}
+
+.lm-cc:not(:has(.lm-congres-mini)){grid-template-columns:1fr}
