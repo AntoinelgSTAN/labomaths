@@ -1,0 +1,437 @@
+/* =========================================================
+   LaboMaths · Collège Stanislas — CSS additionnel WordPress
+   À coller dans : Apparence › Éditeur › Styles › ⋮ › CSS additionnel
+   (thème classique : Apparence › Personnaliser › CSS additionnel)
+   ========================================================= */
+/* Polices officielles du Collège Stanislas, hébergées avec l'extension (licence SIL OFL) : aucun appel à Google Fonts */
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:600;font-display:swap;src:url("fonts/barlow-condensed-latin-600-italic.woff2") format("woff2")}
+@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/heebo-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Heebo";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/heebo-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/heebo-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Heebo";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/heebo-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/inter-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/inter-latin-700-normal.woff2") format("woff2")}
+
+:root{
+  /* Charte graphique du Collège Stanislas */
+  --lm-marine:#181B3E;   /* bleu marine : couleur principale (fonds, texte) */
+  --lm-bleu:#0A28D2;     /* bleu roi : liens, boutons */
+  --lm-rouge:#F72D1D;    /* rouge : accent, avec modération */
+  --lm-or:#FFDF3E;       /* jaune : accent, avec modération */
+  --lm-gris:#ECECEC;     /* gris : traits, fonds légers */
+  /* Couleurs d'accent propres au LaboMaths, accordées à la charte */
+  --lm-turquoise:#0E9AAE;  /* MATh.en.JEANS, recherche */
+  --lm-violet:#6B3FD4;     /* Le Sophie Germain, magazine */
+  --lm-fond:#F7F7F8;     /* fond de page, quasi blanc neutre */
+  --lm-carte:#ffffff;
+  --lm-texte2:#55587A;   /* texte secondaire, dérivé du marine */
+  --lm-trait:var(--lm-gris);
+  --lm-titre:"Heebo",Arial,sans-serif;
+  --lm-corps:"Inter",Arial,sans-serif;
+  --lm-etroite:"Barlow Condensed",Arial,sans-serif;
+  --lm-serif:"Barlow Condensed",Arial,sans-serif;
+}
+
+/* ---------- Base ---------- */
+/* « :root » devant chaque sélecteur : passe avant les styles globaux du thème */
+:root body{background:var(--lm-fond);color:var(--lm-marine);font-family:var(--lm-corps);font-size:17px;font-weight:400;line-height:1.55}
+:root :is(h1,h2,h3,h4,h5,h6),:root .wp-block-site-title,:root .wp-block-post-title{font-family:var(--lm-titre);color:var(--lm-marine);letter-spacing:-.01em;text-wrap:balance}
+:root .wp-block-site-title a{color:var(--lm-marine)}
+:root :is(.wp-block-post-content,.entry-content) a{color:var(--lm-bleu)}
+:root :is(.wp-block-button__link,.wp-element-button){font-family:var(--lm-titre);font-weight:500;border-radius:10px;background:var(--lm-bleu);color:#fff}
+:root .wp-block-navigation{font-family:var(--lm-titre)}
+
+/* ---------- Petits éléments ---------- */
+.lm-surtitre{font-family:var(--lm-titre);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lm-texte2);font-weight:500;margin:0}
+.lm-bouton{display:inline-block;font-family:var(--lm-titre);font-weight:500;padding:10px 16px;border-radius:10px;background:var(--lm-bleu);color:#fff!important;text-decoration:none}
+.lm-bouton.contour{background:transparent;color:var(--lm-marine)!important;border:1px solid var(--lm-trait)}
+.lm-bouton.or{background:var(--lm-or);color:var(--lm-marine)!important}
+
+/* ---------- Accueil : bandeau ---------- */
+.lm-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-block:24px}
+.lm-logo-grand{display:flex;justify-content:center}
+.lm-logo-grand img{width:min(460px,100%);height:auto}
+.lm-hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:700;margin:8px 0 0;line-height:1.1}
+.lm-hero h1 em{font-style:normal;color:var(--lm-bleu)}
+.lm-hero .lm-intro{font-size:1.15rem;color:var(--lm-texte2);max-width:34em;margin:16px 0 22px}
+.lm-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- Alvéoles hexagonales ---------- */
+.lm-ruche{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;padding-bottom:13%}
+.lm-ruche>*:nth-child(3n+2){transform:translateY(42%)}
+:root a.lm-hex{color:var(--lm-marine)}
+.lm-hex{--c:var(--lm-bleu);display:block;text-decoration:none;aspect-ratio:1/1.1547;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--c);padding:3px;transition:transform .25s}
+.lm-hex:hover{transform:translateY(-4px)}
+.lm-ruche>.lm-hex:nth-child(3n+2):hover{transform:translateY(calc(42% - 4px))}
+.lm-hex,.lm-hex *,.lm-hero *,.lm-activite,.lm-chiffre,.lm-ecoles,.lm-pied,.lm-congres{box-sizing:border-box}
+.lm-hex>span{width:100%;height:100%;clip-path:inherit;background:var(--lm-carte);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:16% 12%}
+.lm-hex img{width:52%;height:auto;border-radius:10px}
+.lm-hex b{font-family:var(--lm-titre);font-size:.95rem;line-height:1.15}
+.lm-hex small{font-size:.78rem;color:var(--lm-texte2);line-height:1.25}
+@media (prefers-reduced-motion:reduce){.lm-hex{transition:none}}
+
+.lm-verbes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-family:var(--lm-titre);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lm-texte2);border-block:1px solid var(--lm-trait);padding-block:14px;margin-block:36px}
+.lm-verbes span+span::before{content:"•";margin-right:18px;color:var(--lm-or)}
+
+/* ---------- Encadré congrès ---------- */
+.lm-congres{background:var(--lm-marine);color:#F7F7F8;border-radius:12px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:18px;align-items:center}
+.lm-congres-texte{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lm-congres-mini{display:block;line-height:0;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35);transform:rotate(2.5deg);transition:transform .25s}
+.lm-congres-mini:hover{transform:rotate(0) scale(1.04)}
+.lm-congres-mini img{width:100%;height:auto;display:block}
+@media (max-width:420px){.lm-congres{grid-template-columns:minmax(0,1fr) 92px;gap:14px;padding:18px}}
+.lm-congres .lm-surtitre{color:#B7B9CF}
+.lm-congres h3{color:#fff;font-size:1.35rem;margin:0}
+.lm-congres .lm-gros{font-family:var(--lm-titre);font-size:3.2rem;font-weight:700;line-height:1;color:var(--lm-or)}
+.lm-congres .lm-gros small{font-size:1rem;color:#F7F7F8;margin-left:6px;font-weight:500}
+.lm-congres p{margin:0}
+:root .lm-congres a{color:var(--lm-or)}
+
+/* ---------- Cartes d'articles (bloc Boucle de requête) ---------- */
+.lm-cartes .wp-block-post{background:var(--lm-carte);border:1px solid var(--lm-trait);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.lm-cartes .wp-block-post:hover{border-color:var(--lm-bleu)}
+.lm-cartes .wp-block-post>*:not(.wp-block-post-featured-image){margin-inline:16px}
+.lm-cartes .wp-block-post-featured-image{margin:0 0 10px}
+.lm-cartes .wp-block-post-featured-image img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.lm-cartes .wp-block-post-title{font-size:1.1rem;margin-block:6px}
+.lm-cartes .wp-block-post-title a{text-decoration:none;color:var(--lm-marine)}
+.lm-cartes .wp-block-post-excerpt{color:var(--lm-texte2);font-size:.95rem}
+.lm-cartes .wp-block-post-date{font-size:.8rem;color:var(--lm-texte2)}
+.lm-cartes .wp-block-post>*:last-child{margin-bottom:16px}
+/* Étiquette de rubrique (catégorie) */
+.wp-block-post-terms a,.lm-etiquette{display:inline-block;font-family:var(--lm-titre);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;text-decoration:none;color:var(--lm-marine);background:var(--lm-bleu)1f;border:1px solid var(--lm-bleu)66;margin:12px 4px 0 0}
+
+/* ---------- Activités ---------- */
+.lm-activites{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.lm-activite{background:var(--lm-carte);border:1px solid var(--lm-trait);border-radius:12px;padding:18px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
+.lm-activite img{width:84px;height:84px;object-fit:contain;border-radius:12px}
+.lm-activite h3{font-size:1.1rem;margin:0 0 4px}
+.lm-activite p{margin:0 0 8px;color:var(--lm-texte2);font-size:.95rem}
+.lm-activite dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.88rem}
+.lm-activite dt{color:var(--lm-texte2)} .lm-activite dd{margin:0;font-weight:600}
+.lm-semaine{overflow-x:auto;margin-top:16px}
+.lm-semaine table{border-collapse:separate;border-spacing:0;width:100%;min-width:640px;background:var(--lm-carte);border:1px solid var(--lm-trait);border-radius:12px;overflow:hidden}
+.lm-semaine th,.lm-semaine td{padding:12px;border:0;border-bottom:1px solid var(--lm-trait);text-align:left;vertical-align:top;font-size:.92rem}
+.lm-semaine th{font-family:var(--lm-titre);font-weight:500;background:#F2F2F4}
+.lm-semaine tr:last-child td{border-bottom:0}
+.lm-creneau{display:block;border-left:3px solid var(--c,var(--lm-bleu));padding:2px 0 2px 8px;margin-bottom:6px}
+.lm-creneau small{display:block;color:var(--lm-texte2)}
+
+/* ---------- Congrès ---------- */
+.lm-chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.lm-chiffre{background:var(--lm-carte);border:1px solid var(--lm-trait);border-radius:12px;padding:14px}
+.lm-chiffre b{display:block;font-family:var(--lm-titre);font-size:1.6rem;color:var(--lm-bleu)}
+.lm-chiffre span{font-size:.88rem;color:var(--lm-texte2)}
+.lm-affiche-congres{margin:0 0 20px}
+@media (max-width:781px){.lm-col-congres>.wp-block-column:last-child{order:-1}.lm-affiche-congres{max-width:420px;margin-inline:auto}}
+.lm-affiche-congres img{width:100%;height:auto;border-radius:12px;box-shadow:0 10px 28px rgba(24,27,62,.18);transition:transform .25s}
+.lm-affiche-congres a:hover img{transform:scale(1.015)}
+.lm-ecoles{background:var(--lm-carte);border:1px solid var(--lm-trait);border-radius:12px;padding:20px}
+.lm-ecoles ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.lm-ecoles li{display:flex;gap:10px;align-items:baseline}
+.lm-ecoles li::before{content:"";width:9px;height:10px;flex:none;background:var(--lm-or);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.lm-ecoles li.hote{font-weight:700}
+.lm-ecoles li.hote::before{background:var(--lm-rouge)}
+
+/* ---------- Pied de page ---------- */
+.lm-pied{background:var(--lm-marine);color:#ECECF2;padding:34px 24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
+.lm-pied img{height:84px;width:auto}
+.lm-pied p{margin:0 0 4px;font-size:.92rem}
+.lm-pied .lm-discret{color:#B7B9CF}
+.lm-pied a{color:var(--lm-or)}
+
+
+/* =========================================================
+   BANDEAU BLEU + MENUS DÉROULANTS
+   ======================================================= */
+:root .lm-bandeau{background:var(--lm-marine);border-bottom:4px solid var(--lm-or);padding-block:10px;margin-block:0}
+.lm-bandeau .lm-marque{display:block;line-height:0;background:#fff;border-radius:10px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.lm-bandeau .lm-marque img{height:44px;width:auto}
+:root .lm-bandeau .wp-block-navigation{font-family:var(--lm-titre);font-size:.95rem;font-weight:500;color:#fff;gap:6px 22px}
+:root .lm-bandeau .wp-block-navigation a,:root .lm-bandeau .wp-block-navigation .wp-block-navigation-item__content{color:#fff;text-decoration:none}
+:root .lm-bandeau .wp-block-navigation-item__content:hover{color:var(--lm-or)}
+:root .lm-bandeau .wp-block-navigation__submenu-icon{color:var(--lm-or)}
+:root .lm-bandeau .wp-block-navigation .wp-block-navigation__submenu-container{background:#fff;color:var(--lm-marine);border:0;border-top:3px solid var(--lm-or);border-radius:0 0 10px 10px;box-shadow:0 14px 30px rgba(10,20,50,.22);padding:8px;min-width:240px}
+:root .lm-bandeau .wp-block-navigation .wp-block-navigation__submenu-container a{color:var(--lm-marine);padding:9px 12px;border-radius:6px;display:block}
+:root .lm-bandeau .wp-block-navigation .wp-block-navigation__submenu-container a:hover{background:#F2F2F4;color:var(--lm-bleu)}
+:root .lm-bandeau .wp-block-navigation__responsive-container-open{color:#fff}
+:root .lm-bandeau .wp-block-navigation__responsive-container.is-menu-open{background:var(--lm-marine)!important;color:#fff!important;padding:24px}
+:root .lm-bandeau .is-menu-open .wp-block-navigation__responsive-container-content{align-items:flex-start!important}
+:root .lm-bandeau .is-menu-open .wp-block-navigation__container{align-items:flex-start!important;gap:18px}
+:root .lm-bandeau .is-menu-open .wp-block-navigation-item,:root .lm-bandeau .is-menu-open .wp-block-navigation__submenu-container{align-items:flex-start!important;text-align:left!important;justify-content:flex-start!important}
+:root .lm-bandeau .is-menu-open .wp-block-navigation-submenu>.wp-block-navigation-item__content{color:var(--lm-or)!important;font-family:var(--lm-etroite);text-transform:uppercase;letter-spacing:.06em;font-size:1.25rem}
+:root .lm-bandeau .is-menu-open .wp-block-navigation__responsive-container-close{color:#fff}
+:root .lm-bandeau .is-menu-open .wp-block-navigation__submenu-container{background:transparent;box-shadow:none;border:0;padding:4px 0 8px 14px}
+:root .lm-bandeau .is-menu-open .wp-block-navigation__submenu-container a{color:#fff!important}
+:root .lm-bandeau .is-menu-open .wp-block-navigation__submenu-container{background:transparent!important;padding:2px 0 0 0!important}
+:root .lm-bandeau .is-menu-open .wp-block-navigation-item__content{font-size:1.15rem}
+@media (max-width:600px){.lm-bandeau .lm-marque img{height:34px}.lm-bandeau .lm-marque{padding:5px 9px}}
+
+/* =========================================================
+   PAGE DE GARDE « AFFICHE »
+   ======================================================= */
+.lm-affiche{position:relative;padding-block:14px 8px;overflow:hidden;isolation:isolate}
+.lm-deco{position:absolute;z-index:-1;width:120px;aspect-ratio:1.1547;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.lm-deco.d1{left:-30px;top:20px;background:var(--lm-marine);width:70px}
+.lm-deco.d2{left:2%;top:180px;background:color-mix(in srgb,var(--lm-turquoise) 14%,#fff)}
+.lm-deco.d3{right:3%;top:40px;background:var(--lm-or);width:90px}
+.lm-deco.d3::after,.lm-deco.d6::after{content:"";position:absolute;inset:4px;background:var(--lm-fond);clip-path:inherit}
+.lm-deco.d4{right:-20px;top:300px;background:color-mix(in srgb,var(--lm-violet) 12%,#fff);width:170px}
+.lm-deco.d5{left:-40px;bottom:260px;background:color-mix(in srgb,var(--lm-bleu) 9%,#fff);width:150px}
+.lm-deco.d6{right:6%;bottom:200px;background:var(--lm-turquoise);width:110px}
+.lm-devise{text-align:center;font-family:var(--lm-titre);font-weight:400;letter-spacing:.3em;text-transform:uppercase;font-size:clamp(1rem,2.6vw,1.75rem);color:var(--lm-marine);margin:6px 0 16px;text-wrap:balance}
+
+/* Ruche : hexagones à sommet plat, le LaboMaths au cœur */
+/* La ruche tient en entier dans l'écran à l'ouverture : sa largeur dépend de la hauteur disponible */
+.lm-ruche2{position:relative;width:min(860px,100%,max(440px,calc((100svh - 215px) * .962)));margin:0 auto;aspect-ratio:2.5/2.5981}
+.lm-ruche2{container-type:inline-size}
+.lm-ruche2 .lm-alv b{font-size:clamp(.78rem,3.1cqw,1.6rem)}
+.lm-ruche2 .lm-alv small{font-size:clamp(.62rem,1.75cqw,.9rem)}
+@container (max-width:640px){.lm-ruche2 .lm-alv:not(.lm-photo) small{display:none}.lm-ruche2 .lm-alv:not(.lm-badge):not(.lm-photo) .lm-in img{height:64%}}
+.lm-alv{--c:var(--lm-bleu);position:absolute;width:40%;height:33.3333%;display:block;text-decoration:none;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--c);padding:4px;box-sizing:border-box;
+  transform:scale(.955);transition:transform .25s ease,filter .25s ease}
+:root a.lm-alv{color:var(--lm-marine)}
+.lm-alv:hover,.lm-alv:focus-visible{transform:scale(1);filter:drop-shadow(0 6px 14px rgba(24,27,62,.25));z-index:2}
+.lm-alv .lm-in{width:100%;height:100%;clip-path:inherit;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:6% 20%;box-sizing:border-box;overflow:hidden}
+.lm-alv .lm-in{position:relative}
+.lm-alv .lm-in img{height:60%;width:auto;max-width:100%;object-fit:contain;margin-bottom:6px}
+/* Logo qui contient déjà son titre : on agrandit l'image, on masque le titre */
+.lm-alv.lm-logo-titre .lm-in img{height:74%}
+.lm-alv.lm-logo-titre b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Badges (CHAMS, clubs) : le logo seul, en grand */
+.lm-alv.lm-badge .lm-in{padding:1% 8%}
+.lm-alv.lm-badge .lm-in img{height:86%;max-width:100%;margin:0}
+.lm-alv.lm-badge b,.lm-alv.lm-badge small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Illustration pleine alvéole (Sophie Germain) */
+.lm-alv.lm-photo .lm-in{padding:0;justify-content:flex-end}
+.lm-alv.lm-photo .lm-in img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%;margin:0}
+.lm-alv.lm-photo b,.lm-alv.lm-photo small{position:relative;z-index:1;padding-inline:22%;box-sizing:border-box;width:100%}
+.lm-alv.lm-photo .lm-in::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(to top,#fff 58%,rgba(255,255,255,0))}
+.lm-alv.lm-photo b{margin-top:auto}
+.lm-alv.lm-photo small{margin-bottom:9%}
+.lm-alv b{font-family:var(--lm-etroite);font-weight:700;text-transform:uppercase;font-size:clamp(.95rem,2.3vw,1.6rem);line-height:1;letter-spacing:.01em}
+.lm-alv small{font-size:clamp(.68rem,1.15vw,.88rem);color:var(--lm-texte2);line-height:1.2}
+.lm-alv.p-haut{left:30%;top:0}
+.lm-alv.p-hg{left:0;top:16.6667%}
+.lm-alv.p-hd{left:60%;top:16.6667%}
+.lm-alv.p-coeur{left:30%;top:33.3333%}
+.lm-alv.p-bg{left:0;top:50%}
+.lm-alv.p-bd{left:60%;top:50%}
+.lm-alv.p-bas{left:30%;top:66.6667%}
+/* Cœur : le logo dans un double anneau marine / or */
+.lm-alv.lm-coeur{background:var(--lm-marine);padding:6px}
+.lm-coeur .lm-anneau{display:block;width:100%;height:100%;clip-path:inherit;background:var(--lm-or);padding:4px;box-sizing:border-box}
+.lm-coeur .lm-in{padding:3% 20%}
+.lm-coeur .lm-in img.lm-logo-off{height:auto;width:100%;max-height:100%;margin:0}
+@media (prefers-reduced-motion:reduce){.lm-alv{transition:none}}
+
+/* Valeurs */
+.lm-valeurs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:34px auto 0;max-width:980px;border-top:1px solid #D6D6DE;padding-top:22px}
+.lm-valeurs>div{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--lm-marine);padding:4px 10px}
+.lm-valeurs>div+div{border-left:1px solid #D6D6DE}
+.lm-valeurs svg{width:46px;height:40px;flex:none}
+.lm-valeurs span{font-family:var(--lm-etroite);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:1.35rem}
+.lm-affiche .lm-verbes{max-width:980px;margin:22px auto 10px}
+
+@media (max-width:700px){
+  .lm-ruche2{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .lm-ruche2>.lm-alv{min-width:0;overflow:hidden}
+  .lm-alv .lm-in img{max-width:100%}
+  .lm-alv.lm-badge .lm-in img{height:86%}
+  .lm-alv{position:static;width:auto;height:auto;aspect-ratio:1.1547;transform:none}
+  .lm-alv:hover{transform:none}
+  .lm-alv.p-coeur{grid-column:1/-1;order:-1;width:72%;justify-self:center}
+  .lm-alv:not(.lm-photo) small{display:none}
+  :root .lm-ruche2 .lm-alv.lm-photo small{font-size:.6rem;margin-bottom:6%;padding-inline:14%}
+  :root .lm-ruche2 .lm-alv.lm-photo b{font-size:.74rem;padding-inline:14%}
+  .lm-alv.lm-photo .lm-in::after{height:50%;background:linear-gradient(to top,#fff 66%,rgba(255,255,255,0))}
+  .lm-alv.lm-photo .lm-in img{object-position:50% 15%;height:72%;inset:0 0 auto 0}
+  .lm-alv b{font-size:.9rem}
+  .lm-alv .lm-in{padding:6% 16%}
+  .lm-alv .lm-in img{height:66%}
+  .lm-valeurs{grid-template-columns:1fr;gap:10px}
+  .lm-valeurs>div+div{border-left:0}
+  .lm-valeurs>div{justify-content:flex-start}
+  .lm-deco{display:none}
+}
+
+/* =========================================================
+   PAGES DE RUBRIQUE
+   ======================================================= */
+.lm-rubrique-tete{--c:var(--lm-bleu);display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:center;padding:28px 0 22px;border-bottom:4px solid var(--c);margin-bottom:10px}
+.lm-rubrique-tete img{width:150px;height:150px;object-fit:contain}
+.lm-rubrique-tete h1{font-family:var(--lm-etroite);font-weight:700;font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.05;margin:4px 0 8px;overflow-wrap:anywhere}
+.lm-devise-rub{margin:0;color:var(--lm-texte2);font-size:1.1rem}
+.lm-chapo{font-size:1.2rem;max-width:46em}
+a.lm-activite{text-decoration:none;color:inherit;transition:border-color .2s}
+a.lm-activite:hover{border-color:var(--lm-bleu)}
+@media (max-width:560px){.lm-rubrique-tete{grid-template-columns:72px minmax(0,1fr);gap:14px;padding-top:18px}.lm-rubrique-tete img{width:72px;height:72px}.lm-rubrique-tete .lm-surtitre{font-size:.68rem}.lm-devise-rub{font-size:.95rem}}
+
+/* Pied de page pleine largeur */
+:root .lm-pied-full{background:var(--lm-marine);margin-block-start:48px;padding-block:8px}
+.lm-pied-full .lm-pied{padding-inline:0}
+.lm-pied .lm-pied-logo{height:56px;width:auto;background:#fff;border-radius:10px;padding:6px 12px;box-sizing:content-box}
+
+/* ---------- Formules et articles ---------- */
+.wp-block-post-content mjx-container,.entry-content mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.wp-block-post-content blockquote{border-left:3px solid var(--lm-or);padding-left:14px;color:var(--lm-texte2)}
+
+/* ---------- Mobile ---------- */
+@media (max-width:860px){
+  .lm-hero,.lm-pied{grid-template-columns:1fr}
+  .lm-logo-grand{order:-1} .lm-logo-grand img{width:min(260px,70%)}
+}
+@media (max-width:560px){
+  .lm-chiffres{grid-template-columns:1fr}
+  .lm-activite{grid-template-columns:64px minmax(0,1fr)} .lm-activite img{width:64px;height:64px}
+  .lm-hex small{display:none} .lm-hex b{font-size:.68rem;word-break:break-word} .lm-hex>span{padding:16% 6%}
+}
+
+/* =========================================================
+   ACCUEIL : TROIS CASES (publications · dates · congrès)
+   ======================================================= */
+.lm-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:34px 0 10px;align-items:stretch}
+.lm-case{background:var(--lm-carte);border:1px solid var(--lm-trait);border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column;min-width:0}
+:root .lm-case h2{font-family:var(--lm-etroite);font-weight:700;font-size:1.45rem;letter-spacing:.02em;margin:0 0 14px;padding-bottom:10px;border-bottom:3px solid var(--lm-or)}
+.lm-case-lien{margin:auto 0 0;padding-top:14px;font-family:var(--lm-titre);font-size:.92rem}
+:root .lm-case-lien a{color:var(--lm-bleu);text-decoration:none}
+:root .lm-case-lien a:hover{text-decoration:underline}
+.lm-vide{color:var(--lm-texte2)}
+/* Publications */
+:root a.lm-pub{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--lm-trait);text-decoration:none;color:var(--lm-marine)}
+a.lm-pub:last-of-type{border-bottom:0}
+.lm-pub img,.lm-pub-vide{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block}
+.lm-pub-vide{background:#F2F2F4 url("images/labomaths-logo-mark.png") center/62% no-repeat}
+.lm-pub b{display:block;font-family:var(--lm-titre);font-weight:500;font-size:.98rem;line-height:1.25;margin:3px 0 2px}
+.lm-pub small{color:var(--lm-texte2);font-size:.8rem}
+:root .lm-pub .lm-etiquette{margin:0;font-size:.62rem;padding:1px 7px}
+a.lm-pub:hover b{color:var(--lm-bleu)}
+/* Dates */
+.lm-dates-contenu ul{list-style:none;margin:0;padding:0}
+.lm-dates-contenu li{padding:8px 0 8px 14px;border-left:3px solid var(--lm-or);margin-bottom:12px;line-height:1.35}
+.lm-dates-contenu li strong{display:block;font-family:var(--lm-titre);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--lm-bleu);margin-bottom:3px}
+/* Congrès */
+:root .lm-case-congres{background:var(--lm-marine);border-color:var(--lm-marine);color:#ECECF2}
+:root .lm-case-congres h2{color:#fff}
+.lm-case-congres .lm-surtitre{color:#B7B9CF}
+.lm-cc{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:16px;align-items:center}
+.lm-cc p{margin:0}
+.lm-case-congres .lm-gros{font-family:var(--lm-titre);font-size:2.8rem;font-weight:700;line-height:1;color:var(--lm-or);margin:6px 0 10px}
+.lm-case-congres .lm-gros small{display:block;font-size:.85rem;color:#F7F7F8;font-weight:500;margin:4px 0 0}
+:root .lm-case-congres .lm-case-lien a{color:var(--lm-or)}
+@media (max-width:980px){.lm-trio{grid-template-columns:1fr 1fr}.lm-case-congres{grid-column:1/-1}.lm-cc{grid-template-columns:minmax(0,1fr) 120px}}
+@media (max-width:640px){.lm-trio{grid-template-columns:1fr}}
+
+/* =========================================================
+   RUCHE : TYPOGRAPHIE DES ALVÉOLES
+   Titre en capitales étroites, accent en italique serif,
+   devise en petites capitales espacées, couleur de l'alvéole.
+   ======================================================= */
+.lm-ruche2 .lm-alv{--encre:color-mix(in srgb,var(--c) 58%,var(--lm-marine))}
+.lm-ruche2 .lm-txt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.28em;width:100%;line-height:1}
+:root .lm-ruche2 .lm-alv b{font-family:var(--lm-etroite);font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--encre);font-size:clamp(.72rem,3.05cqw,1.5rem);line-height:1.02;margin:0;padding:0}
+:root .lm-ruche2 .lm-alv em{font-family:var(--lm-serif);font-style:italic;font-weight:600;color:var(--c);font-size:clamp(1rem,4.1cqw,2rem);line-height:1;letter-spacing:.01em;
+  padding:0 .18em .02em;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lm-or) 55%,transparent) 62%,color-mix(in srgb,var(--lm-or) 55%,transparent) 90%,transparent 90%)}
+:root .lm-ruche2 .lm-alv small{display:flex;align-items:center;gap:.6em;font-family:var(--lm-etroite);font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--c);font-size:clamp(.56rem,1.55cqw,.8rem);line-height:1.1;margin:0;white-space:nowrap}
+:root .lm-ruche2 .lm-alv small::before,:root .lm-ruche2 .lm-alv small::after{content:"";width:1.4em;height:1px;background:currentColor;opacity:.6}
+/* Le Sophie Germain : titre façon couverture de magazine */
+:root .lm-ruche2 .lm-alv.lm-photo .lm-txt{margin-top:auto;margin-bottom:13%;gap:.4em;padding-inline:21%;box-sizing:border-box}
+:root .lm-ruche2 .lm-alv.lm-photo b{font-family:var(--lm-titre);font-weight:800;text-transform:none;letter-spacing:-.015em;color:var(--lm-marine);font-size:clamp(.88rem,3.45cqw,1.75rem);line-height:1.02;padding:0}
+:root .lm-ruche2 .lm-alv.lm-photo small{padding:0 0 0 .14em;white-space:nowrap;letter-spacing:.14em;color:var(--c);justify-content:center;text-align:center}
+.lm-ruche2 .lm-alv.lm-photo .lm-in::after{height:47%;background:linear-gradient(to top,#fff 55%,rgba(255,255,255,.85) 75%,rgba(255,255,255,0))}
+/* Recherche mathématique authentique : logo un peu plus petit pour laisser respirer le texte */
+.lm-ruche2 .lm-alv.p-haut .lm-in img{height:55%;margin-bottom:8px}
+:root .lm-ruche2 .lm-alv.p-haut b{font-size:clamp(.82rem,3.7cqw,1.8rem);letter-spacing:.06em}
+@container (max-width:640px){:root .lm-ruche2 .lm-alv small::before,:root .lm-ruche2 .lm-alv small::after{display:none}:root .lm-ruche2 .lm-alv small{letter-spacing:.12em}}
+@media (max-width:700px){
+  :root .lm-ruche2 .lm-alv b{font-size:.74rem}
+  :root .lm-ruche2 .lm-alv em{font-size:1rem}
+  :root .lm-ruche2 .lm-alv.lm-photo b{font-size:.92rem;padding:0}
+  :root .lm-ruche2 .lm-alv.lm-photo small{font-size:.54rem;letter-spacing:.06em;padding:0 0 0 .06em;margin:0;width:auto;max-width:100%;white-space:normal;justify-content:center;text-align:center}
+  :root .lm-ruche2 .lm-alv:not(.lm-photo) small{display:none}
+  :root .lm-ruche2 .lm-alv.lm-photo .lm-txt{margin-bottom:12%;gap:.3em;padding-inline:12%}
+  .lm-ruche2 .lm-alv.p-haut .lm-in img{height:58%;margin-bottom:4px}
+  :root .lm-ruche2 .lm-alv.p-haut b{font-size:.84rem}
+}
+
+/* =========================================================
+   CONTENUS : concours, La Ruche, conférences
+   ======================================================= */
+/* Concours */
+.lm-concours{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin:10px 0 24px}
+.lm-concours-carte{--c:var(--lm-bleu);background:var(--lm-carte);border:1px solid var(--lm-trait);border-top:5px solid var(--c);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+:root .lm-concours-carte h3{font-family:var(--lm-etroite);font-weight:700;font-size:1.45rem;line-height:1.05;margin:0;color:var(--lm-marine)}
+.lm-concours-carte p{margin:0;font-size:.97rem}
+:root .lm-concours-quand{font-family:var(--lm-titre);font-weight:700;color:var(--c);font-size:.92rem;text-transform:uppercase;letter-spacing:.04em}
+.lm-concours-pour{color:var(--lm-texte2);font-size:.9rem!important}
+.lm-concours-lien{margin-top:auto!important;padding-top:6px}
+.lm-concours-lien.lm-discret{color:var(--lm-texte2);font-style:italic;font-size:.9rem}
+/* Documents (vignette + texte) */
+.lm-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:8px 0 18px}
+.lm-doc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:var(--lm-carte);border:1px solid var(--lm-trait);border-radius:14px;padding:14px}
+.lm-doc img{width:120px;height:auto;max-height:170px;object-fit:contain;border-radius:6px;box-shadow:0 4px 14px rgba(24,27,62,.15)}
+:root .lm-doc h3{font-family:var(--lm-etroite);font-size:1.3rem;margin:0 0 6px}
+.lm-doc p{margin:0;font-size:.95rem;color:var(--lm-texte2)}
+/* Couvertures (Kangourou, affiches) */
+.lm-couvertures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:10px 0 22px}
+.lm-couvertures.lm-deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lm-couvertures figure{margin:0;text-align:center}
+.lm-couvertures img{width:100%;height:auto;border-radius:8px;box-shadow:0 8px 22px rgba(24,27,62,.16)}
+.lm-couvertures figcaption{font-family:var(--lm-titre);font-weight:700;font-size:.95rem;margin-top:8px;color:var(--lm-marine)}
+.lm-couvertures figcaption small{font-weight:400;color:var(--lm-texte2)}
+/* Vidéos ARTE */
+.lm-videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:10px 0 24px}
+:root a.lm-video{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--lm-marine)}
+.lm-video-vignette{position:relative;display:block;aspect-ratio:16/9;background:#181B3E center/cover no-repeat;border-radius:10px;overflow:hidden}
+.lm-video-vignette::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,27,62,.55),rgba(24,27,62,0) 55%);transition:opacity .2s}
+.lm-video-num{position:absolute;left:8px;top:8px;z-index:1;background:var(--lm-or);color:var(--lm-marine);font-family:var(--lm-titre);font-weight:800;font-size:.8rem;border-radius:6px;padding:1px 7px}
+.lm-video-duree{position:absolute;right:8px;bottom:8px;z-index:1;background:rgba(0,0,0,.7);color:#fff;font-size:.75rem;border-radius:4px;padding:1px 6px}
+.lm-video-play{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%) scale(.9);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--lm-rouge);display:grid;place-items:center;font-size:1rem;opacity:0;transition:.2s}
+a.lm-video:hover .lm-video-play,a.lm-video:focus-visible .lm-video-play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.lm-video-titre{font-family:var(--lm-titre);font-weight:500;font-size:.95rem;line-height:1.25}
+a.lm-video:hover .lm-video-titre{color:var(--lm-bleu)}
+/* Programme des conférences */
+.lm-programme{display:grid;gap:10px;margin:10px 0 24px}
+.lm-conf{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center;background:var(--lm-carte);border:1px solid var(--lm-trait);border-left:5px solid var(--lm-or);border-radius:10px;padding:12px 16px}
+.lm-conf-date{margin:0;font-family:var(--lm-etroite);font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:1.05rem;color:var(--lm-bleu)}
+:root .lm-conf h3{font-family:var(--lm-titre);font-weight:700;font-size:1.02rem;margin:0 0 2px}
+.lm-conf p{margin:0;font-size:.92rem;color:var(--lm-texte2)}
+.lm-conf p span{color:var(--lm-marine);font-weight:500}
+/* Images */
+.lm-image-portrait img{max-width:420px;width:100%;border-radius:10px;box-shadow:0 8px 22px rgba(24,27,62,.16)}
+.lm-image-large img{border-radius:10px;box-shadow:0 8px 22px rgba(24,27,62,.12)}
+.lm-ruche-portail{margin:8px 0 18px}
+@media (max-width:700px){
+  .lm-couvertures{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lm-conf{grid-template-columns:1fr;gap:4px}
+  .lm-doc{grid-template-columns:84px minmax(0,1fr)}.lm-doc img{width:84px}
+}
+
+/* Sous-menus du bandeau : plus larges, sur une ligne ; le dernier s'ouvre vers la gauche */
+:root .lm-bandeau .wp-block-navigation .wp-block-navigation__submenu-container{min-width:270px}
+:root .lm-bandeau .wp-block-navigation .wp-block-navigation__submenu-container a{white-space:nowrap}
+:root .lm-bandeau .wp-block-navigation__container>.has-child:last-child>.wp-block-navigation__submenu-container{left:auto;right:0}
+@media (max-width:600px){:root .lm-bandeau .wp-block-navigation .wp-block-navigation__submenu-container a{white-space:normal}}
+
+/* La Ruche : affiches et pellicule vidéo */
+:root a.lm-affiche-ruche{display:block;line-height:0;margin:8px 0 26px;border-radius:12px;overflow:hidden;box-shadow:0 10px 28px rgba(24,27,62,.16);transition:transform .25s}
+a.lm-affiche-ruche:hover{transform:translateY(-3px)}
+.lm-affiche-ruche img{width:100%;height:auto}
+:root a.lm-pellicule{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;text-decoration:none;color:var(--lm-marine);background:var(--lm-carte);border:1px solid var(--lm-trait);border-radius:18px;padding:22px;margin:8px 0 30px;transition:box-shadow .25s,transform .25s}
+a.lm-pellicule:hover{box-shadow:0 14px 34px rgba(24,27,62,.18);transform:translateY(-3px)}
+.lm-pellicule-svg{width:100%;height:auto;display:block;transform:rotate(-2.5deg);filter:drop-shadow(0 8px 16px rgba(24,27,62,.25));transition:transform .3s}
+a.lm-pellicule:hover .lm-pellicule-svg{transform:rotate(0)}
+.lm-pellicule-texte{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+:root .lm-pellicule-texte b{font-family:var(--lm-etroite);font-weight:700;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.lm-pellicule-texte>span:not(.lm-surtitre):not(.lm-bouton){color:var(--lm-texte2)}
+.lm-pellicule-texte .lm-bouton{margin-top:6px;background:var(--lm-rouge)}
+@media (max-width:700px){:root a.lm-pellicule{grid-template-columns:1fr;gap:18px}}
+@media (prefers-reduced-motion:reduce){.lm-pellicule-svg,a.lm-pellicule,a.lm-affiche-ruche{transition:none}}
+
+.lm-concours-carte[style*="--lm-or"] .lm-concours-quand{color:var(--lm-marine)}
